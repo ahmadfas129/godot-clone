@@ -1,0 +1,225 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav {
+    padding: 1rem 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logoImage {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+.logoText {
+    background: linear-gradient(135deg, #478cff 0%, #7b68ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logoEngine {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.navLinks {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navLink {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    transition: color 0.25s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: width 0.25s ease;
+}
+
+.navLink:hover {
+    color: var(--color-text-primary);
+}
+
+.navLink:hover::after {
+    width: 100%;
+}
+
+.donateIcon {
+    font-size: 1rem;
+}
+
+.rightSection {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.userMenu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.userName {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.authButtons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.loginBtn {
+    color: var(--color-text-primary);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.loginBtn:hover {
+    color: var(--color-accent-cyan);
+}
+
+.signupBtn {
+    padding: 0.5rem 1.5rem;
+    background: var(--gradient-primary);
+    color: white;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transition: all 0.25s ease;
+}
+
+.signupBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(71, 140, 255, 0.4);
+}
+
+.logoutBtn {
+    padding: 0.5rem 1rem;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-accent-blue);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.logoutBtn:hover {
+    background: var(--color-bg-hover);
+    transform: translateY(-2px);
+}
+
+.mobileMenuBtn {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.mobileMenuBtn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--color-text-primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .mobileMenuBtn {
+        display: flex;
+    }
+
+    .navLinks {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--color-bg-secondary);
+        padding: 1rem 0;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .navLinksOpen {
+        max-height: 500px;
+    }
+
+    .navLink {
+        width: 100%;
+        padding: 1rem 1.5rem;
+    }
+
+    .rightSection {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0 1.5rem;
+    }
+
+    .authButtons,
+    .userMenu {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+
+    .loginBtn,
+    .signupBtn,
+    .logoutBtn {
+        text-align: center;
+    }
+}
